@@ -20,9 +20,8 @@ const startedAt = new Date();
 const publicDir = path.join(__dirname, "public");
 
 function sameText(input, expected) {
-  const left = Buffer.from(String(input));
-  const right = Buffer.from(expected);
-  if (left.length !== right.length) return false;
+  const left = crypto.createHash("sha256").update(String(input), "utf8").digest();
+  const right = crypto.createHash("sha256").update(String(expected), "utf8").digest();
   return crypto.timingSafeEqual(left, right);
 }
 
