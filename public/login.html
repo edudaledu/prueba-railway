@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entrar · Prueba Railway</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="kicker">GitHub + Railway</p>
+      <h1>Entrar</h1>
+      <p class="lead">La página de prueba está cerrada. Escribe el usuario y la clave.</p>
+      <p id="error" class="error" hidden>Usuario o clave incorrectos.</p>
+      <form action="/login" method="post">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" autocomplete="username" required />
+        <label for="clave">Clave</label>
+        <input
+          id="clave"
+          name="clave"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit">Entrar</button>
+      </form>
+    </main>
+    <script>
+      if (new URLSearchParams(location.search).get("error") === "1") {
+        document.querySelector("#error").hidden = false;
+      }
+    </script>
+  </body>
+</html>
